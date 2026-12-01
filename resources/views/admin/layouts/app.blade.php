@@ -620,17 +620,21 @@
                         <i class="fa-solid fa-file-lines"></i>
                         Applications
                     </a>
-                    <a href="{{ route('admin.fees.index') }}" @class(['active' => request()->routeIs('admin.fees.*')])>
-                        <i class="fa-solid fa-money-bill-wave"></i>
-                        Student Fees
+                    <a href="{{ route('admin.courses.index') }}" @class(['active' => request()->routeIs('admin.courses.*')])>
+                        <i class="fa-solid fa-book-open"></i>
+                        Courses
                     </a>
                     <a href="{{ route('admin.instructors.index') }}" @class(['active' => request()->routeIs('admin.instructors.*')])>
                         <i class="fa-solid fa-chalkboard-user"></i>
                         Instructors
                     </a>
-                    <a href="{{ route('admin.courses.index') }}" @class(['active' => request()->routeIs('admin.courses.*')])>
-                        <i class="fa-solid fa-book-open"></i>
-                        Courses
+                    <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.*')])>
+                        <i class="fa-solid fa-user-graduate"></i>
+                        Students
+                    </a>
+                    <a href="{{ route('admin.fees.index') }}" @class(['active' => request()->routeIs('admin.fees.*')])>
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        Fees
                     </a>
                     <a href="{{ route('home') }}" target="_blank" rel="noopener noreferrer">
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -729,8 +733,10 @@
 
             const wrapper = document.createElement('div');
             wrapper.className = 'exlon-dt';
-            table.parentNode.insertBefore(wrapper, table);
-            wrapper.appendChild(table);
+            const scrollContainer = table.closest('.student-sheet-scroll');
+            const tableContainer = scrollContainer || table;
+            tableContainer.parentNode.insertBefore(wrapper, tableContainer);
+            wrapper.appendChild(tableContainer);
 
             const controls = document.createElement('div');
             controls.className = 'exlon-dt__controls';
@@ -749,7 +755,10 @@
                     <input type="search" data-dt-search placeholder="Type to filter">
                 </label>
             `;
-            wrapper.insertBefore(controls, table);
+            if (scrollContainer) {
+                controls.insertBefore(controls.querySelector('[data-dt-search]').closest('label'), controls.firstElementChild);
+            }
+            wrapper.insertBefore(controls, tableContainer);
 
             const footer = document.createElement('div');
             footer.className = 'exlon-dt__footer';

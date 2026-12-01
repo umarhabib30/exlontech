@@ -11,7 +11,7 @@ class FeeMonthlyPayment extends Model
 
     protected $casts = [
         'billing_month' => 'date', 'paid_at' => 'date',
-        'amount_due' => 'decimal:2', 'amount_paid' => 'decimal:2',
+        'amount_due' => 'decimal:0', 'amount_paid' => 'decimal:0',
     ];
 
     public function feeRecord(): BelongsTo { return $this->belongsTo(FeeRecord::class); }

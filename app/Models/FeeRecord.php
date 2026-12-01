@@ -8,19 +8,30 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FeeRecord extends Model
 {
-    protected $fillable = [
-        'student_name', 'contact_number', 'id_card_number', 'father_name',
-        'father_contact_number', 'address', 'date_of_birth', 'degree',
-        'date_of_admission', 'course_duration', 'course_id', 'instructor_id',
-        'total_fee', 'amount_paid',
-    ];
+    protected $fillable = ['student_id', 'total_fee'];
 
-    protected $casts = [
-        'date_of_birth' => 'date', 'date_of_admission' => 'date',
-        'total_fee' => 'decimal:2', 'amount_paid' => 'decimal:2',
-    ];
+    protected $casts = ['total_fee' => 'decimal:0'];
 
-    public function course(): BelongsTo { return $this->belongsTo(Course::class); }
-    public function instructor(): BelongsTo { return $this->belongsTo(Instructor::class); }
-    public function monthlyPayments(): HasMany { return $this->hasMany(FeeMonthlyPayment::class); }
+    public static function createForStudent(Student $student, string|float $monthlyFee): self
+    {
+        $fee = new self(['student_id' => $student->id, 'total_fee' => $monthlyFee]);
+        // Retain admission snapshots in the legacy ledger columns.
+        $fee->forceFill($student->only([
+            'student_name', 'contact_number', 'id_card_number', 'father_name',
+            'father_contact_number', 'address', 'date_of_birth', 'degree',
+            'date_of_admission', 'course_duration', 'course_id', 'instructor_id',
+        ]))->save();
+
+        return $fee;
+    }
+
+    public function student(): BelongsTo
+    {
+        return $this->belongsTo(Student::class);
+    }
+
+    public function monthlyPayments(): HasMany
+    {
+        return $this->hasMany(FeeMonthlyPayment::class);
+    }
 }

@@ -5,7 +5,7 @@
 
 @section('title', $label . 's | Admin')
 @section('page_title', $label . 's')
-@section('page_subtitle', 'Create and manage the ' . strtolower($label) . ' options used in student fee records.')
+@section('page_subtitle', 'Create and manage the ' . strtolower($label) . ' options used in student enrollment.')
 
 @section('content')
     <div class="page-actions">
@@ -17,19 +17,19 @@
             <thead><tr>
                 <th>Name</th>
                 @if ($isCourse)<th>Duration</th><th>Fee</th><th>Description</th>@else<th>Contact</th><th>Email</th><th>Specialization</th>@endif
-                <th>Fee Records</th><th class="no-sort"></th>
+                <th>Students</th><th class="no-sort"></th>
             </tr></thead>
             <tbody>
             @forelse ($items as $item)
                 <tr>
                     <td class="text-strong">{{ $item->name }}</td>
-                    @if ($isCourse)<td>{{ $item->duration }}</td><td>{{ number_format((float) $item->fee_amount, 2) }}</td><td>{{ $item->description ?: '—' }}</td>
+                    @if ($isCourse)<td>{{ $item->duration }}</td><td>{{ number_format((float) $item->fee_amount, 0) }}</td><td>{{ $item->description ?: '—' }}</td>
                     @else<td>{{ $item->contact_number ?: '—' }}</td><td>{{ $item->email ?: '—' }}</td><td>{{ $item->specialization ?: '—' }}</td>@endif
-                    <td>{{ $item->fee_records_count }}</td>
+                    <td>{{ $item->students_count }}</td>
                     <td><div class="stack-actions">
                         <a href="{{ route($route . '.edit', $item) }}" class="button button--ghost button--sm">Edit</a>
-                        <form action="{{ route($route . '.destroy', $item) }}" method="POST" data-confirm-delete data-confirm-title="Delete this {{ strtolower($label) }}?" data-confirm-text="{{ $item->fee_records_count ? 'This record is in use and cannot be deleted.' : 'This action cannot be undone.' }}">
-                            @csrf @method('DELETE')<button class="button button--danger button--sm" type="submit" @disabled($item->fee_records_count)>Delete</button>
+                        <form action="{{ route($route . '.destroy', $item) }}" method="POST" data-confirm-delete data-confirm-title="Delete this {{ strtolower($label) }}?" data-confirm-text="{{ ($item->students_count || $item->fee_records_count) ? 'This record is in use and cannot be deleted.' : 'This action cannot be undone.' }}">
+                            @csrf @method('DELETE')<button class="button button--danger button--sm" type="submit" @disabled($item->students_count || $item->fee_records_count)>Delete</button>
                         </form>
                     </div></td>
                 </tr>

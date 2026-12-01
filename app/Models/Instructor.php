@@ -9,5 +9,13 @@ class Instructor extends Model
 {
     protected $fillable = ['name', 'contact_number', 'email', 'specialization', 'address'];
 
-    public function feeRecords(): HasMany { return $this->hasMany(FeeRecord::class); }
+    public function feeRecords(): HasMany
+    {
+        return $this->hasMany(FeeRecord::class);
+    }
+
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
 }

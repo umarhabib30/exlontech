@@ -55,8 +55,8 @@ class FeeMonthlyPaymentController extends Controller
     {
         return $request->validate([
             'billing_month' => ['required', 'date_format:Y-m'],
-            'amount_due' => ['required', 'numeric', 'min:0'],
-            'amount_paid' => ['required', 'numeric', 'min:0', 'lte:amount_due'],
+            'amount_due' => ['required', 'integer', 'min:0'],
+            'amount_paid' => ['required', 'integer', 'min:0', 'max:9999999999'],
             'paid_at' => ['nullable', 'date'],
         ]);
     }
